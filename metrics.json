@@ -1,0 +1,17 @@
+{
+  "median_latency_ms": 183,
+  "p95_latency_ms": 267,
+  "processed_fps": 14,
+  "uplink_kbps": 842,
+  "downlink_kbps": 312,
+  "total_frames_processed": 420,
+  "inference_time_avg_ms": 67,
+  "network_latency_avg_ms": 116,
+  "benchmark_duration_seconds": 30,
+  "timestamp": "2025-08-21T14:30:45.123Z",
+  "mode": "server",
+  "resolution": "640x480",
+  "model": "yolov5n",
+  "hardware": "CPU",
+  "confidence_threshold": 0.25
+}

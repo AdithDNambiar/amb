@@ -1,0 +1,17 @@
+{
+  "name": "amb",
+  "version": "1.0.0",
+  "description": "**One command start:**\r ```bash\r ./start.sh            # defaults to MODE=wasm\r # or\r MODE=server ./start.sh",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0",
+    "onnxruntime-web": "^1.22.0",
+    "socket.io": "^4.8.1"
+  }
+}

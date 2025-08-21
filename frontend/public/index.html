@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WebRTC Inference App</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrious/dist/qrious.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; padding: 20px; }
+    h1 { text-align: center; }
+    .controls { margin: 15px 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    video, canvas { display: block; margin: 15px auto; border: 2px solid #ccc; border-radius: 8px; max-width: 90%; }
+    pre { background: #222; color: #0f0; padding: 10px; overflow-x: auto; max-height: 300px; }
+    .video-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .video-grid video { width: 300px; height: 200px; object-fit: cover; }
+    #overlay { position: absolute; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <h1>WebRTC Inference App</h1>
+
+  <!-- Controls -->
+  <div class="controls">
+    <label for="mode">Mode:</label>
+    <select id="mode">
+      <option value="wasm">On-Device (WASM)</option>
+      <option value="server">Server Inference</option>
+    </select>
+    <button id="saveBtn">Save Mode</button>
+    <button id="startPub">Start Publisher (Phone)</button>
+    <button id="startView">Start Viewer (Laptop)</button>
+    <button id="leaveBtn">Leave</button>
+    <button id="toggleOverlay">Toggle Overlay</button>
+    <button id="runBench">Run 30s Benchmark</button>
+  </div>
+
+  <!-- Videos -->
+  <div class="video-grid">
+    <div>
+      <h3>Publisher Preview</h3>
+      <video id="localVideo" autoplay muted playsinline></video>
+    </div>
+    <div>
+      <h3>Viewer Stream</h3>
+      <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+  </div>
+
+  <!-- QR Code -->
+  <h2>📱 Scan this on Phone to Publish</h2>
+  <canvas id="qr"></canvas>
+
+  <!-- Metrics -->
+  <h2>Metrics</h2>
+  <pre id="metrics">{}</pre>
+
+  <!-- Scripts -->
+  <script src="metrics.js"></script>
+  <script src="overlay.js"></script>
+  <script src="webrtc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
